@@ -73,7 +73,7 @@ section[id],footer[id]{scroll-margin-top:74px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:66px}
 .brand{font-family:var(--script);font-size:2.5rem;line-height:1;color:var(--berry-deep);text-decoration:none;padding-top:10px;white-space:nowrap}
 .nav ul{display:none;gap:clamp(16px,2.2vw,30px);align-items:center}
-@media(min-width:980px){.nav ul{display:flex}}
+@media(min-width:1080px){.nav ul{display:flex}}
 .nav ul a{font-size:.92rem;font-weight:600;color:var(--plum);text-decoration:none}
 .nav ul a:hover{text-decoration:underline}
 .nav .btn{padding:11px 18px;font-size:.92rem;white-space:nowrap}
@@ -207,6 +207,31 @@ details.skill .body li::before{content:"";position:absolute;left:0;top:.28em;wid
 .refs li{position:relative;padding:11px 0 11px 26px;border-top:1px solid var(--rule);font-weight:600}
 .refs li::before{content:"";position:absolute;left:0;top:.95em;width:15px;height:15px;background:var(--bloom) center/contain no-repeat}
 .refs li small{display:block;font-weight:400;font-size:.93rem;color:var(--plum-soft)}
+
+/* what families say: a sideways row of reviews */
+.sage{background:#E7EDD8}
+.reviews{position:relative}
+.track{position:relative;display:flex;align-items:stretch;gap:clamp(14px,2.4vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50% - min(310px,42vw)) 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.review{flex:0 0 min(620px,84vw);scroll-snap-align:center;display:flex;background:var(--paper);border-radius:18px;padding:clamp(24px,3.4vw,40px) clamp(22px,3.4vw,42px);box-shadow:0 1px 0 rgba(74,22,48,.08),0 22px 34px -26px rgba(74,22,48,.55)}
+.review figure{display:flex;flex-direction:column;justify-content:center;width:100%}
+.review .q{font-family:var(--display);font-size:4.6rem;line-height:.62;height:.42em;color:var(--board);font-variation-settings:"SOFT" 100}
+.review blockquote{margin:0}
+.review blockquote p{font-family:var(--display);font-size:clamp(1.1rem,1.7vw,1.28rem);line-height:1.52;margin:0;font-variation-settings:"SOFT" 100}
+.review figcaption{display:flex;align-items:center;gap:10px;margin-top:20px;font-weight:700;color:var(--berry-deep)}
+.review figcaption::before{content:"";width:17px;height:17px;background:var(--bloom) center/contain no-repeat;flex:none}
+.reviews.live .review{opacity:.5;transform:scale(.96)}
+.reviews.live .review.is-on{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){.reviews.live .review{transition:opacity .45s ease,transform .45s ease}}
+.rev-ctl{display:flex;align-items:center;justify-content:center;gap:16px}
+.rev-ctl[hidden]{display:none}
+.rev-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--berry);background:var(--paper);cursor:pointer;display:grid;place-items:center;padding:0}
+.rev-btn:hover{background:#fff}
+.rev-btn svg{width:22px;height:22px;fill:none;stroke:var(--berry-deep);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:4px}
+.dot{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:rgba(74,22,48,.25);transition:transform .2s ease,background .2s ease}
+.dot[aria-current]::before{background:var(--berry);transform:scale(1.35)}
 
 /* my approach */
 .belief{display:grid;gap:clamp(40px,6vw,72px);align-items:center}
@@ -353,6 +378,7 @@ details.skill .body li::before{content:"";position:absolute;left:0;top:.28em;wid
         <li><a href="#about">Meet Rylee</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#skills">Experience</a></li>
+        <li><a href="#reviews">Reviews</a></li>
         <li><a href="#approach">My approach</a></li>
         <li><a href="#availability">Availability</a></li>
       </ul>
@@ -1013,7 +1039,44 @@ details.skill .body li::before{content:"";position:absolute;left:0;top:.28em;wid
   </div>
 </section>
 
-<!-- "What families say" quotes go here once the families' quotes arrive -->
+<section class="sage sec" id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="reviews-h">What families say</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <div class="reviews">
+    <ul class="track" tabindex="0" aria-label="Reviews from families. Scroll sideways to read more.">
+      <li class="review">
+        <figure>
+          <span class="q" aria-hidden="true">&ldquo;</span>
+          <blockquote><p>Rylee cared for our son from 8 months to 3 years old and truly became part of our family. She is attentive, motivated, fun, dependable, and incredibly loving. She always prioritized his safety, communicated wonderfully with us, and accompanied us on several family vacations. She was an absolute joy to have in our home. Our son adores her, and we still keep in touch. We miss her dearly and would hire her again in a heartbeat. Any family would be incredibly lucky to have her!</p></blockquote>
+          <figcaption>Ashley R.</figcaption>
+        </figure>
+      </li>
+      <li class="review">
+        <figure>
+          <span class="q" aria-hidden="true">&ldquo;</span>
+          <blockquote><p>Rylee is absolutely amazing! She is caring, patient, responsible, and incredibly attentive with my 5-year-old son. Knowing he is safe, happy, and well cared for while I&rsquo;m away gives me such peace of mind. She goes above and beyond, and it&rsquo;s clear she genuinely loves what she does. Finding someone you can trust with your child isn&rsquo;t easy, but Rylee is truly a blessing. I highly recommend her to any family looking for an incredible babysitter!</p></blockquote>
+          <figcaption>Jacquelyn E.</figcaption>
+        </figure>
+      </li>
+      <li class="review">
+        <figure>
+          <span class="q" aria-hidden="true">&ldquo;</span>
+          <blockquote><p>Rylee has always been very attentive and caring for our children! She always has lots of energy and fun ideas of things to do!</p></blockquote>
+          <figcaption>Lindsey W.</figcaption>
+        </figure>
+      </li>
+    </ul>
+    <div class="rev-ctl" hidden>
+      <button class="rev-btn" type="button" data-dir="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <div class="dots"></div>
+      <button class="rev-btn" type="button" data-dir="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+</section>
 
 <section class="pink sec" id="approach">
   <div class="wrap">
@@ -1164,6 +1227,79 @@ details.skill .body li::before{content:"";position:absolute;left:0;top:.28em;wid
   sync();
 })();
 </script>
+<script>
+// Reviews: a sideways row that moves on to the next review by itself.
+// It waits longer on longer reviews, pauses under the pointer or keyboard focus,
+// and stops for good once the visitor swipes or uses the buttons.
+(function(){
+  var box = document.querySelector('.reviews');
+  var track = box && box.querySelector('.track');
+  if (!track) return;
+  var cards = [].slice.call(track.children);
+  var ctl = box.querySelector('.rev-ctl'), dotsBox = ctl.querySelector('.dots');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = -1, dots = [], timer = null, auto = !reduce, paused = false, visible = false, ticking = false;
+
+  function go(i){
+    i = (i + cards.length) % cards.length;
+    var c = cards[i];
+    track.scrollTo({left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if (!auto || paused || !visible || document.hidden || cur < 0) return;
+    var words = cards[cur].textContent.trim().split(/\s+/).length;
+    timer = setTimeout(function(){ go(cur + 1); }, 5000 + words * 95);
+  }
+  function stop(){ auto = false; clearTimeout(timer); }
+  function mark(){
+    ticking = false;
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = Infinity;
+    cards.forEach(function(c, i){
+      var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best === cur) return;
+    cur = best;
+    cards.forEach(function(c, i){ c.classList.toggle('is-on', i === cur); });
+    dots.forEach(function(d, i){
+      if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
+    schedule();
+  }
+
+  cards.forEach(function(c, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot';
+    b.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + cards.length);
+    b.addEventListener('click', function(){ stop(); go(i); });
+    dotsBox.appendChild(b);
+    dots.push(b);
+  });
+  [].forEach.call(ctl.querySelectorAll('.rev-btn'), function(b){
+    b.addEventListener('click', function(){ stop(); go(cur + (+b.getAttribute('data-dir'))); });
+  });
+  ctl.hidden = false;
+  box.classList.add('live');
+
+  track.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, {passive:true});
+  window.addEventListener('resize', function(){ if (cur >= 0) { var c = cards[cur]; track.scrollLeft = c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2; } });
+  track.addEventListener('touchstart', stop, {passive:true});
+  track.addEventListener('wheel', function(e){ if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, {passive:true});
+  track.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') stop(); });
+  box.addEventListener('mouseenter', function(){ paused = true; clearTimeout(timer); });
+  box.addEventListener('mouseleave', function(){ paused = false; schedule(); });
+  box.addEventListener('focusin', function(){ paused = true; clearTimeout(timer); });
+  box.addEventListener('focusout', function(){ paused = false; schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; schedule(); }, {threshold:.4}).observe(box);
+  }
+  mark();
+})();
+</script>
+
 <script>
 // Movement, done the same way as on brennankingmartin.com: plain scroll and
 // IntersectionObserver code, switched off when the visitor asks for reduced motion.
